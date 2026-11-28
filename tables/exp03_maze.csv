@@ -1,0 +1,6 @@
+Quantity,BFS,DFS
+Maze size (rows x cols),21 x 21,21 x 21
+Number of open cells,212,212
+Cells expanded,92,164
+Path length (steps),36,52
+Path validated,True,True

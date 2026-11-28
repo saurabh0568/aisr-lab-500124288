@@ -1,0 +1,11 @@
+Quantity,Value
+Grid dimensions,5 x 5
+Start,"(0, 0)"
+Goal reward,+1.0
+Step reward,-0.1
+Trap reward,-1.0
+Learning rate alpha,0.1
+Discount factor gamma,0.9
+Episodes,600
+Max steps per episode,100
+Random seed,0

@@ -1,0 +1,5 @@
+Exploration rate eps,Mean return (last 100),Comment
+0.01,0.278,low exploration
+0.1,0.14400000000000007,balanced
+0.2,-0.09299999999999997,balanced
+0.5,-1.025,high exploration noise

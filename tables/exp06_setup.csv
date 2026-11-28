@@ -1,0 +1,8 @@
+Quantity,Value
+Network shape,2-2-1
+Hidden activation,sigmoid
+Output activation,sigmoid
+Loss,mean squared error
+Initialisation seed,0
+Epochs,6000
+Training set,XOR: 4 patterns

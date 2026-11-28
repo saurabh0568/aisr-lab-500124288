@@ -1,0 +1,112 @@
+===== exp01 =====
+Python environment: NumPy 2.4.2 pandas 2.3.3 SciPy 1.17.0 Matplotlib 3.10.9
+            Quantity    Symbol  Value Unit
+       Sampling rate        fs  500.0   Hz
+       Record length         T    2.0    s
+   Number of samples         N 1000.0    -
+Frequency resolution df = fs/N    0.5   Hz
+       Nyquist limit      fs/2  250.0   Hz
+ Set (Hz)  Measured (Hz)  Set amplitude  Measured amplitude
+    5.000          5.000          1.000               1.008
+   20.000         20.000          0.500               0.492
+   50.000         50.000          0.250               0.252
+Expected alias = |8.0 - 5.0| = 3.0 Hz; measured peak = 3.0 Hz
+T0 = 2*pi*sqrt(L/g) = 2.0061 s
+ Initial angle (deg)  Period by zero crossings (s)  Period by spectrum (s)  Ratio to T0
+                   5                         2.007                   2.000        1.000
+                  45                         2.086                   2.069        1.040
+                  95                         2.417                   2.400        1.205
+                 135                         3.065                   3.000        1.528
+                 175                         5.773                   6.001        2.878
+Aliased peak: 3.0 Hz
+T0: 2.0061 s
+Damping coefficients used: [0.0, 0.3, 2.0]
+Spectral leakage: 5, 20 and 50 Hz are exact bins because T = 2 s gives df = 0.5 Hz; windowing would spread any off-bin component into neighbouring bins.
+
+
+===== exp02 =====
+NumPy 2.4.2 pandas 2.3.3
+n=4: solutions=2, backtracking=0.000132s, generate/test=0.000109s
+n=5: solutions=10, backtracking=0.000138s, generate/test=0.000217s
+n=6: solutions=4, backtracking=0.000408s, generate/test=0.001416s
+n=7: solutions=40, backtracking=0.001483s, generate/test=0.010157s
+n=8: solutions=92, backtracking=0.006056s, generate/test=0.075640s
+n=9: solutions=352, backtracking=0.025838s, generate/test=0.668648s
+n=10: solutions=724, backtracking=0.137811s, generate/test=6.787655s
+ n  Solutions (BT)  Solutions (G&T)  Nodes (BT)  Nodes (G&T)  Backtracking (s)  Generate and test (s)
+ 4               2                2          17           24         0.0001323              0.0001086
+ 5              10               10          54          120         0.0001382              0.0002173
+ 6               4                4         153          720         0.0004079              0.0014158
+ 7              40               40         552         5040         0.0014827              0.0101574
+ 8              92               92        2057        40320         0.0060557              0.0756402
+ 9             352              352        8394       362880         0.0258377               0.668648
+10             724              724       35539      3628800          0.137811                6.78765
+First solution as rows per column: (0, 4, 7, 5, 2, 6, 1, 3)
+
+
+===== exp03 =====
+NumPy 2.4.2 pandas 2.3.3
+Maze 21 x 21, open cells = 212
+               Quantity     BFS     DFS
+Maze size (rows x cols) 21 x 21 21 x 21
+   Number of open cells     212     212
+         Cells expanded      92     164
+    Path length (steps)      36      52
+         Path validated    True    True
+
+
+===== exp04 =====
+NumPy 2.4.2 pandas 2.3.3
+Global fitness in this slice: 28 of 28
+                    Method  Trials  Successes  Success rate p (%)
+Hill climbing, no restarts     500         64               12.80
+ Restarts k  Trials  Measured success (%)  Predicted 1-(1-p)^k (%)
+          1     300                 14.67                    12.80
+          2     300                 24.67                    23.96
+          5     300                 52.67                    49.58
+         10     300                 78.33                    74.58
+         20     300                 93.00                    93.54
+Measured p = 0.128; predicted restarts for 99% success = 34
+
+
+===== exp05 =====
+NumPy 2.4.2 pandas 2.3.3
+             Quantity  Value
+      Grid dimensions  5 x 5
+                Start (0, 0)
+          Goal reward   +1.0
+          Step reward   -0.1
+          Trap reward   -1.0
+  Learning rate alpha    0.1
+Discount factor gamma    0.9
+             Episodes    600
+Max steps per episode    100
+          Random seed      0
+ Exploration rate eps  Mean return (last 100)                Comment
+                0.010                   0.278        low exploration
+                0.100                   0.144               balanced
+                0.200                  -0.093               balanced
+                0.500                  -1.025 high exploration noise
+Best eps = 0.01; greedy path steps = 8; shortest possible = 8; optimal = True
+
+
+===== exp06 =====
+NumPy 2.4.2 pandas 2.3.3
+           Quantity              Value
+      Network shape              2-2-1
+  Hidden activation            sigmoid
+  Output activation            sigmoid
+               Loss mean squared error
+Initialisation seed                  0
+             Epochs               6000
+       Training set    XOR: 4 patterns
+ Learning rate  Final MSE Converged? (Yes / No)
+       0.10000    0.25000                    No
+       0.50000    0.23134                    No
+       1.00000    0.00255                   Yes
+ x1  x2  Target  Predicted (3 d.p.)
+  0   0       0               0.051
+  0   1       1               0.952
+  1   0       1               0.943
+  1   1       0               0.045
+Convergence: {'0.1': 'No', '0.5': 'No', '1.0': 'Yes'}

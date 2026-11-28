@@ -1,0 +1,2 @@
+Method,Trials,Successes,Success rate p (%)
+"Hill climbing, no restarts",500,64,12.8

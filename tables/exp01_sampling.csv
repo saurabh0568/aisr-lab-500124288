@@ -1,0 +1,6 @@
+Quantity,Symbol,Value,Unit
+Sampling rate,fs,500.0,Hz
+Record length,T,2.0,s
+Number of samples,N,1000.0,-
+Frequency resolution,df = fs/N,0.5,Hz
+Nyquist limit,fs/2,250.0,Hz

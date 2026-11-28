@@ -1,0 +1,4 @@
+<Figure size 800x500 with 1 Axes>
+<Figure size 1100x500 with 2 Axes>
+<Figure size 600x600 with 1 Axes>
+<Figure size 800x450 with 1 Axes>
